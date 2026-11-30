@@ -3,12 +3,12 @@
 # Arch Bootstrap Script
 # ─────────────────────────────────────────
 
-cp -r /run/media/$USER/Ventoy/archlinux /tmp #annintini oka temporary place lo pedthadi
+#(this was if pendrive was used instead of github) cp -r /run/media/$USER/Ventoy/archlinux /tmp #annintini oka temporary place lo pedthadi
 
-systemctl enable NetworkManager
-systemctl start NetworkManager
+# systemctl enable NetworkManager
+# systemctl start NetworkManager, this was when installing through pendrive.. but github doesnt need this.
 
-sudo pacman -Syu --noconfirm git base-devel
+sudo pacman -Syu --noconfirm base-devel
 
 # ── Install yay ───────────
 
@@ -17,7 +17,9 @@ cd /tmp/yay && makepkg -si --noconfirm
 
 # ── Installing apps ──────────────────
 
-yay -S --noconfirm okular firefox vlc fastfetch htop git wget curl kitty swaybg swaync hyprland rofi gcc libreoffice-fresh strawberry waybar-git kdeconnect hyprshot ttf-font-awesome nerd-fonts ttf-nerd-fonts-symbols sddm-kcm plymouth cmake cmake-format zram-generator zsh-syntax-highlighting zsh-autosuggestions zsh nautilus hyprcap kaze-icon-theme-git darkly-bin dolphin kate konsole pavucontrol obsidian ark qtcreator waybar-module-music-git fzf ripgrep clang gdb
+sudo pacman -Rns vim; # to install conflicting package gvim... (gvim supports ctrl shift v, p unlike vim)
+
+yay -S --noconfirm ark clang cmake cmake-format curl darkly-bin dolphin fastfetch firefox fzf gcc gdb git gvim htop hyprcap hyprland hyprshot kate kaze-icon-theme-git kdeconnect kitty konsole libreoffice-fresh nautilus nerd-fonts obsidian okular pavucontrol plymouth qtcreator ripgrep rofi sddm-kcm strawberry swaybg swaync ttf-font-awesome ttf-nerd-fonts-symbols vlc waybar-git waybar-module-music-git wget zram-generator zsh zsh-autosuggestions zsh-syntax-highlighting
 ## --- removed packages ---
 # plasma-x11-session [removed :_( ]
 # arandr
@@ -39,13 +41,10 @@ EOF
 
 # ── configuring arch linux dot files ──────────────────
 
-mkdir -p ~/Documents/temporary  # first documents lo 'temporary' ane folder ni create chestadi
-cd ~/Documents/temporary    # ippudu temporary folder loki velthunnam which we have created in documents
-bsdtar -xf /tmp/archlinux/Hyprland.zip     # since manam ~/Documents/temporary lo unnam kabatti aa directory lo unna hyprland.zip ni extract cheste, occhi temporary lo padthai
-cp -r hypr ~/.config    # ivi copy chestai .config loki
-cp -r rofi ~/.config
-cp -r waybar ~/.config
-rm -R ~/Documents/temporary     # temporary ni delete chestam since we dont need it anymore
+bsdtar -xf /tmp/archInstall/Hyprland.zip    # extract chestunnam
+cp -r /tmp/archInstall/hypr ~/.config    # ivi copy chestai .config loki
+cp -r /tmp/archInstall/rofi ~/.config
+cp -r /tmp/archInstall/waybar ~/.config
 
 
 ## login screen 1080p resolution kosam ##
@@ -64,16 +63,16 @@ chmod +x ~/.config/rofi/launchers/type-7/launcher.sh
 chmod +x ~/.config/rofi/launchers/type-6/launcher.sh
 chmod +x ~/.config/rofi/launchers/type-6/menulauncher.sh
 
-cp /tmp/archlinux/DiskCleanup.sh ~/Documents
+cp /tmp/archInstall/DiskCleanup.sh ~/Documents
 chmod +x ~/Documents/DiskCleanup.sh
 
-cp '/tmp/archlinux/Notification Deamon Problem (swaync).txt' ~/Desktop
-cp '/tmp/archlinux/Post Installation.txt' ~/Desktop
-cp /tmp/archlinux/Wayland1080pfix.txt ~/Desktop
+cp '/tmp/archInstall/Notification Deamon Problem (swaync).txt' ~/Desktop
+cp '/tmp/archInstall/Post Installation.txt' ~/Desktop
+cp /tmp/archInstall/Wayland1080pfix.txt ~/Desktop
 
 
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-cp /tmp/archlinux/.zshrc ~/.zshrc
+cp /tmp/archInstall/.zshrc ~/.zshrc
 
 mkdir -p ~/.vim/pack/plugins/start; git clone https://github.com/bfrg/vim-c-cpp-modern ~/.vim/pack/plugins/start/vim-c-cpp-modern
 
@@ -88,6 +87,6 @@ git clone https://github.com/prabirshrestha/asyncomplete-lsp.vim
 git clone https://github.com/junegunn/fzf
 git clone https://github.com/junegunn/fzf.vim
 
-cp /tmp/archlinux/.vimrc ~/.vimrc
+cp /tmp/archInstall/.vimrc ~/.vimrc
 
 systemctl reboot
