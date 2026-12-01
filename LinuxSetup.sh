@@ -76,6 +76,8 @@ cp /tmp/archInstall/.zshrc ~/.zshrc
 
 mkdir -p ~/.vim/pack/plugins/start; git clone https://github.com/bfrg/vim-c-cpp-modern ~/.vim/pack/plugins/start/vim-c-cpp-modern
 
+cp /tmp/archInstall/vim_notes.txt ~/Documents
+
 
 # ── customising vim to be C++ ide ──────────────────
 cd ~/.vim/pack/plugins/start
