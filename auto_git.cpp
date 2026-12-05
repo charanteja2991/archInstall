@@ -44,7 +44,7 @@ int main(int argscount, char *args[])
     std::ifstream directories("directories.txt");
 
 
-    if(std::string(args[1]) == "shutdown")
+    if(std::string(args[1]) == "shutdown" || std::string(args[1]) == "reboot")
     {
         if(directories.is_open())
         {
@@ -57,7 +57,7 @@ int main(int argscount, char *args[])
                 std::cout << "================================================================================";
             }
         }
-        std::system("shutdown now");
+        std::string(args[1]) == "shutdown" ? std::system("shutdown now") : std::system("reboot");
     } 
     else if(std::string(args[1]) == "startup" && directories.is_open())
     {
