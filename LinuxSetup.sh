@@ -19,7 +19,7 @@ cd /tmp/yay && makepkg -si --noconfirm
 
 sudo pacman -Rns vim; # to install conflicting package gvim... (gvim supports ctrl shift v, p unlike vim)
 
-yay -S --noconfirm ark clang cmake cmake-format curl darkly-bin dolphin fastfetch firefox fzf gcc gdb git gvim htop hyprcap hyprland hyprshot kate kaze-icon-theme-git kdeconnect kitty konsole libreoffice-fresh nautilus nerd-fonts obsidian okular pavucontrol plymouth qtcreator ripgrep rofi sddm-kcm strawberry swaybg swaync ttf-font-awesome ttf-nerd-fonts-symbols vlc waybar-git waybar-module-music-git wget zram-generator zsh zsh-autosuggestions zsh-syntax-highlighting
+yay -S --noconfirm ark clang cmake cmake-format curl darkly-bin dolphin fastfetch firefox fzf gcc gdb git gvim htop hyprcap hyprland hyprshot kate kaze-icon-theme-git kdeconnect kitty konsole libreoffice-fresh nautilus nerd-fonts ninja obsidian okular pavucontrol plymouth qtcreator ripgrep rofi sddm-kcm strawberry swaybg swaync ttf-font-awesome ttf-nerd-fonts-symbols vlc waybar-git waybar-module-music-git wget zram-generator zsh zsh-autosuggestions zsh-syntax-highlighting
 ## --- removed packages ---
 # plasma-x11-session [removed :_( ]
 # arandr
