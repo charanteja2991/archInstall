@@ -78,6 +78,10 @@ mkdir -p ~/.vim/pack/plugins/start; git clone https://github.com/bfrg/vim-c-cpp-
 
 cp /tmp/archInstall/vim_notes.txt ~/Documents
 
+cp /tmp/archInstall/autogit ~
+
+cp /tmp/archInstall/directories.txt ~
+
 
 # ── customising vim to be C++ ide ──────────────────
 cd ~/.vim/pack/plugins/start
