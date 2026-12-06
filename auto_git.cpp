@@ -35,7 +35,7 @@ int main(int argscount, char *args[])
 {
     if(!has_network_connection())
     {
-        std::cout << "No Network Connection";
+        std::system("notify-send AutoGit 'No Network Connection, aborting, do this yourself'");
         return 0;
     }
 
