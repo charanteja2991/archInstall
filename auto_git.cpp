@@ -46,6 +46,7 @@ int main(int argscount, char *args[])
 
     if(std::string(args[1]) == "shutdown" || std::string(args[1]) == "reboot")
     {
+        std::system("notify-send AutoGit 'Uploading to GitHub...'");
         if(directories.is_open())
         {
             std::string directory;
@@ -57,10 +58,12 @@ int main(int argscount, char *args[])
                 std::cout << "================================================================================";
             }
         }
+        std::system("notify-send AutoGit Done ");
         std::string(args[1]) == "shutdown" ? std::system("shutdown now") : std::system("reboot");
     } 
     else if(std::string(args[1]) == "startup" && directories.is_open())
     {
+        std::system("notify-send AutoGit Downloading from Github...");
         std::string directory;
         while(std::getline(directories, directory))
         {
@@ -68,5 +71,6 @@ int main(int argscount, char *args[])
             std::string cmd = cd + "; git pull --rebase";
             std::system(cmd.c_str());
         }
+        std::system("notify-send AutoGit Done ");
     }
 }
