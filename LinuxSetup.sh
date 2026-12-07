@@ -78,7 +78,7 @@ mkdir -p ~/.vim/pack/plugins/start; git clone https://github.com/bfrg/vim-c-cpp-
 
 cp /tmp/archInstall/vim_notes.txt ~/Documents
 
-cp /tmp/archInstall/autogit ~
+sudo g++ /tmp/archInstall/auto_git.cpp -o /usr/bin/autogit
 
 cp /tmp/archInstall/directories.txt ~
 
