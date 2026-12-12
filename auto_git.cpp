@@ -3,23 +3,27 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-#include <iostream>
 #include <cstdlib>
-#include <string>
 #include <fstream>
+#include <iostream>
+#include <string>
 
-bool has_network_connection(const char* host = "8.8.8.8", const char* port = "53") {
+bool has_network_connection(const char *host = "8.8.8.8",
+                            const char *port = "53")
+{
     addrinfo hints{};
     hints.ai_family = AF_UNSPEC;
     hints.ai_socktype = SOCK_STREAM;
 
-    addrinfo* res = nullptr;
-    if (getaddrinfo(host, port, &hints, &res) != 0 || !res) {
+    addrinfo *res = nullptr;
+    if (getaddrinfo(host, port, &hints, &res) != 0 || !res)
+    {
         return false;
     }
 
     int sock = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
-    if (sock < 0) {
+    if (sock < 0)
+    {
         freeaddrinfo(res);
         return false;
     }
@@ -30,12 +34,12 @@ bool has_network_connection(const char* host = "8.8.8.8", const char* port = "53
     return connected;
 }
 
-
 int main(int argscount, char *args[])
 {
-    if(!has_network_connection())
+    if (!has_network_connection())
     {
-        std::system("notify-send AutoGit 'No Network Connection, aborting, do this yourself'");
+        std::system("notify-send AutoGit 'No Network Connection, aborting, do "
+                    "this yourself'");
         return 0;
     }
 
@@ -43,29 +47,31 @@ int main(int argscount, char *args[])
 
     std::ifstream directories("directories.txt");
 
-
-    if(std::string(args[1]) == "shutdown" || std::string(args[1]) == "reboot")
+    if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "reboot")
     {
         std::system("notify-send AutoGit 'Uploading to GitHub...'");
-        if(directories.is_open())
+        if (directories.is_open())
         {
             std::string directory;
-            while(std::getline(directories, directory))
+            while (std::getline(directories, directory))
             {
                 std::string cd = "cd " + directory;
-                std::string cmd = cd + "; git add .; git commit -m 'automated by auto git program'; git push;";
+                std::string cmd = cd + "; git add .; git commit -m 'automated "
+                                       "by auto git program'; git push;";
                 std::system(cmd.c_str());
-                std::cout << "================================================================================";
+                std::cout << "================================================="
+                             "===============================";
             }
         }
         std::system("notify-send AutoGit Done ");
-        std::string(args[1]) == "shutdown" ? std::system("shutdown now") : std::system("reboot");
-    } 
-    else if(std::string(args[1]) == "startup" && directories.is_open())
+        std::string(args[1]) == "shutdown" ? std::system("shutdown now")
+                                           : std::system("reboot");
+    }
+    else if (std::string(args[1]) == "startup" && directories.is_open())
     {
         std::system("notify-send AutoGit Downloading from Github...");
         std::string directory;
-        while(std::getline(directories, directory))
+        while (std::getline(directories, directory))
         {
             std::string cd = "cd " + directory;
             std::string cmd = cd + "; git pull --rebase";
