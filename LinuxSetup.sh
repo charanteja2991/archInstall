@@ -45,6 +45,7 @@ bsdtar -xf /tmp/archInstall/Hyprland.zip    # extract chestunnam
 cp -r /tmp/archInstall/hypr ~/.config    # ivi copy chestai .config loki
 cp -r /tmp/archInstall/rofi ~/.config
 cp -r /tmp/archInstall/waybar ~/.config
+cp -r /tmp/archInstall/nvim ~/.config
 
 
 ## login screen 1080p resolution kosam ##
