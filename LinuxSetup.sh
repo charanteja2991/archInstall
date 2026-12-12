@@ -17,7 +17,7 @@ cd /tmp/yay && makepkg -si --noconfirm
 
 # ── Installing apps ──────────────────
 
-sudo pacman -Rns vim; # to install conflicting package gvim... (gvim supports ctrl shift v, p unlike vim)
+sudo pacman -Rns vim # to install conflicting package gvim... (gvim supports ctrl shift v, p unlike vim)
 
 yay -S --noconfirm ark clang cmake cmake-format curl darkly-bin dolphin fastfetch firefox fzf gcc gdb git gvim htop hyprcap hyprland hyprshot kate kaze-icon-theme-git kdeconnect kitty konsole libreoffice-fresh nautilus nerd-fonts ninja obsidian okular pavucontrol plymouth qtcreator ripgrep rofi sddm-kcm strawberry swaybg swaync ttf-font-awesome ttf-nerd-fonts-symbols vlc waybar-git waybar-module-music-git wget zram-generator zsh zsh-autosuggestions zsh-syntax-highlighting
 ## --- removed packages ---
@@ -31,7 +31,7 @@ yay -S --noconfirm ark clang cmake cmake-format curl darkly-bin dolphin fastfetc
 # ── Kitty.conf, background opacity ──────────────────
 
 mkdir -p ~/.config/kitty
-cat > ~/.config/kitty/kitty.conf << 'EOF'
+cat >~/.config/kitty/kitty.conf <<'EOF'
 font_family CaskaydiaMono Nerd Font
 background_opacity 0.8
 cursor_trail 3
@@ -41,12 +41,12 @@ EOF
 
 # ── configuring arch linux dot files ──────────────────
 
-bsdtar -xf /tmp/archInstall/Hyprland.zip    # extract chestunnam
-cp -r /tmp/archInstall/hypr ~/.config    # ivi copy chestai .config loki
-cp -r /tmp/archInstall/rofi ~/.config
-cp -r /tmp/archInstall/waybar ~/.config
-cp -r /tmp/archInstall/nvim ~/.config
-
+bsdtar -xf ~/archInstall/Hyprland.zip # extract chestunnam
+cp -r ~/archInstall/hypr ~/.config    # ivi copy chestai .config loki
+cp -r ~/archInstall/rofi ~/.config
+cp -r ~/archInstall/waybar ~/.config
+cp -r ~/archInstall/nvim ~/.config
+cp ~/archInstall/.clang-format ~
 
 ## login screen 1080p resolution kosam ##
 #sudo rm /usr/share/sddm/scripts/Xsetup
@@ -64,25 +64,24 @@ chmod +x ~/.config/rofi/launchers/type-7/launcher.sh
 chmod +x ~/.config/rofi/launchers/type-6/launcher.sh
 chmod +x ~/.config/rofi/launchers/type-6/menulauncher.sh
 
-cp /tmp/archInstall/DiskCleanup.sh ~/Documents
+cp ~/archInstall/DiskCleanup.sh ~/Documents
 chmod +x ~/Documents/DiskCleanup.sh
 
-cp '/tmp/archInstall/Notification Deamon Problem (swaync).txt' ~/Desktop
-cp '/tmp/archInstall/Post Installation.txt' ~/Desktop
-cp /tmp/archInstall/Wayland1080pfix.txt ~/Desktop
-
+cp '~/archInstall/Notification Deamon Problem (swaync).txt' ~/Desktop
+cp '~/archInstall/Post Installation.txt' ~/Desktop
+cp ~/archInstall/Wayland1080pfix.txt ~/Desktop
 
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-cp /tmp/archInstall/.zshrc ~/.zshrc
+cp ~/archInstall/.zshrc ~/.zshrc
 
-mkdir -p ~/.vim/pack/plugins/start; git clone https://github.com/bfrg/vim-c-cpp-modern ~/.vim/pack/plugins/start/vim-c-cpp-modern
+mkdir -p ~/.vim/pack/plugins/start
+git clone https://github.com/bfrg/vim-c-cpp-modern ~/.vim/pack/plugins/start/vim-c-cpp-modern
 
-cp /tmp/archInstall/vim_notes.txt ~/Documents
+cp ~/archInstall/vim_notes.txt ~/Documents
 
-sudo g++ /tmp/archInstall/auto_git.cpp -o /usr/bin/autogit
+sudo g++ ~/archInstall/auto_git.cpp -o /usr/bin/autogit
 
-cp /tmp/archInstall/directories.txt ~
-
+cp ~/archInstall/directories.txt ~
 
 # ── customising vim to be C++ ide ──────────────────
 cd ~/.vim/pack/plugins/start
@@ -94,6 +93,6 @@ git clone https://github.com/prabirshrestha/asyncomplete-lsp.vim
 git clone https://github.com/junegunn/fzf
 git clone https://github.com/junegunn/fzf.vim
 
-cp /tmp/archInstall/.vimrc ~/.vimrc
+cp ~/archInstall/.vimrc ~/.vimrc
 
 systemctl reboot
