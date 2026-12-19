@@ -6,5 +6,7 @@ UseTab: Never
 ColumnLimit: 100
 BreakBeforeBraces: Allman
 PointerAlignment: Right 
-AllowShortFunctionsOnASingleLine: Empty
 SortIncludes: CaseSensitive
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
