@@ -60,7 +60,7 @@ int main(int argscount, char *args[])
                                        "by auto git program'; git push;";
                 std::system(cmd.c_str());
 
-                std::string msg = "notify-send AutoGit Done " + directory;
+                std::string msg = "notify-send AutoGit 'Done " + directory + "'";
                 std::system(msg.c_str());
             }
         }
