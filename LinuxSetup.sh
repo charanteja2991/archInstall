@@ -79,7 +79,7 @@ git clone https://github.com/bfrg/vim-c-cpp-modern ~/.vim/pack/plugins/start/vim
 
 cp ~/archInstall/vim_notes.txt ~/Documents
 
-sudo g++ ~/archInstall/auto_git.cpp -o /usr/bin/autogit
+sudo g++ ~/archInstall/autogit.cpp -o /usr/bin/autogit
 
 cp ~/archInstall/directories.txt ~
 

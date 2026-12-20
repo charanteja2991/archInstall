@@ -8,8 +8,7 @@
 #include <iostream>
 #include <string>
 
-bool has_network_connection(const char *host = "8.8.8.8",
-                            const char *port = "53")
+bool has_network_connection(const char *host = "8.8.8.8", const char *port = "53")
 {
     addrinfo hints{};
     hints.ai_family = AF_UNSPEC;
@@ -47,7 +46,8 @@ int main(int argscount, char *args[])
 
     std::ifstream directories("directories.txt");
 
-    if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "reboot")
+    if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "reboot" ||
+        std::string(args[1]) == "poweroff" || std::string(args[1]) == "restart")
     {
         std::system("notify-send AutoGit 'Uploading to GitHub...'");
         if (directories.is_open())
@@ -59,17 +59,18 @@ int main(int argscount, char *args[])
                 std::string cmd = cd + "; git add .; git commit -m 'automated "
                                        "by auto git program'; git push;";
                 std::system(cmd.c_str());
-                std::cout << "================================================="
-                             "===============================";
+
+                std::string msg = "notify-send AutoGit Done " + directory;
+                std::system(msg.c_str());
             }
         }
         std::system("notify-send AutoGit Done ");
-        std::string(args[1]) == "shutdown" ? std::system("shutdown now")
-                                           : std::system("reboot");
+        std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff"
+            ? std::system("shutdown now")
+            : std::system("reboot");
     }
     else if (std::string(args[1]) == "startup" && directories.is_open())
     {
-        std::system("notify-send AutoGit Downloading from Github...");
         std::string directory;
         while (std::getline(directories, directory))
         {
