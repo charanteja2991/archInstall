@@ -49,7 +49,6 @@ int main(int argscount, char *args[])
     if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "reboot" ||
         std::string(args[1]) == "poweroff" || std::string(args[1]) == "restart")
     {
-        std::system("notify-send AutoGit 'Uploading to GitHub...'");
         if (directories.is_open())
         {
             std::string directory;
