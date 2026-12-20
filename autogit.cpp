@@ -55,13 +55,13 @@ int main(int argscount, char *args[])
             std::string directory;
             while (std::getline(directories, directory))
             {
+                std::string msg = "notify-send AutoGit 'Uploading " + directory + "...'";
+                std::system(msg.c_str());
+
                 std::string cd = "cd " + directory;
                 std::string cmd = cd + "; git add .; git commit -m 'automated "
-                                       "by auto git program'; git push;";
+                                       "by AutoGit program'; git push;";
                 std::system(cmd.c_str());
-
-                std::string msg = "notify-send AutoGit Done " + directory;
-                std::system(msg.c_str());
             }
         }
         std::system("notify-send AutoGit Done ");
@@ -74,6 +74,9 @@ int main(int argscount, char *args[])
         std::string directory;
         while (std::getline(directories, directory))
         {
+            std::string msg = "notify-send AutoGit 'Downloading " + directory + "...'";
+            std::system(msg.c_str());
+
             std::string cd = "cd " + directory;
             std::string cmd = cd + "; git pull --rebase";
             std::system(cmd.c_str());
