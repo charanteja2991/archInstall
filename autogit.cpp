@@ -66,9 +66,19 @@ int main(int argscount, char *args[])
         }
         std::system("notify-send AutoGit Done ");
 
-        std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff"
+        if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff")
+        {
+            std::thread shutdown_thread(std::system, "showdown now");
+            shutdown_thread.join();
+        }
+        else
+        {
+            std::thread reboot_thread(std::system, "reboot");
+            reboot_thread.join();
+        }
+        /*std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff"
             ? std::system("shutdown now")
-            : std::system("reboot");
+            : std::system("reboot");*/
     }
     else if (std::string(args[1]) == "startup" && directories.is_open())
     {
