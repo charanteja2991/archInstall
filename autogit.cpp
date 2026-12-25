@@ -68,7 +68,7 @@ int main(int argscount, char *args[])
 
         if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff")
         {
-            std::thread shutdown_thread(std::system, "showdown now");
+            std::thread shutdown_thread(std::system, "shutdown now");
             shutdown_thread.join();
         }
         else
