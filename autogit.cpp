@@ -7,6 +7,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <thread>
 
 bool has_network_connection(const char *host = "8.8.8.8", const char *port = "53")
 {
@@ -64,9 +65,20 @@ int main(int argscount, char *args[])
             }
         }
         std::system("notify-send AutoGit Done ");
-        std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff"
+
+        if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff")
+        {
+            std::thread shutdown_thread(std::system, "showdown now");
+            shutdown_thread.detach();
+        }
+        else
+        {
+            std::thread reboot_thread(std::system, "reboot");
+            reboot_thread.detach();
+        }
+        /*std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff"
             ? std::system("shutdown now")
-            : std::system("reboot");
+            : std::system("reboot");*/
     }
     else if (std::string(args[1]) == "startup" && directories.is_open())
     {
