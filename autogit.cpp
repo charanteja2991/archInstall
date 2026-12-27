@@ -66,7 +66,7 @@ int main(int argscount, char *args[])
                 {
                     std::string errmsg = std::string("notify-send Autogit '") + directory +
                                          std::string("NOT ABLE TO UPLOAD, ABORTING "
-                                                     "REBOOT/SHUTDOWN' -t 20000000000000000000");
+                                                     "REBOOT/SHUTDOWN' -t 0");
                     std::system(errmsg.c_str());
 
                     should_shutdown = false;
