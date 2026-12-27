@@ -76,7 +76,7 @@ int main(int argscount, char *args[])
         }
         std::system("notify-send AutoGit Done ");
 
-        if (!should_shutdown)
+        if (should_shutdown)
         {
             if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff")
             {
