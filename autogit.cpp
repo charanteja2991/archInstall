@@ -65,7 +65,7 @@ int main(int argscount, char *args[])
                 if (std::system(cmd.c_str()) != 0)
                 {
                     std::string errmsg = std::string("notify-send Autogit '") + directory +
-                                         std::string("NOT ABLE TO UPLOAD, ABORTING "
+                                         std::string(" -NOT ABLE TO UPLOAD, ABORTING "
                                                      "REBOOT/SHUTDOWN' -t 0");
                     std::system(errmsg.c_str());
 
