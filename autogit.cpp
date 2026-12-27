@@ -36,6 +36,7 @@ bool has_network_connection(const char *host = "8.8.8.8", const char *port = "53
 
 int main(int argscount, char *args[])
 {
+    bool should_shutdown = true;
     if (!has_network_connection())
     {
         std::system("notify-send AutoGit 'No Network Connection, aborting, do "
@@ -61,30 +62,36 @@ int main(int argscount, char *args[])
                 std::string cd = "cd " + directory;
                 std::string cmd = cd + "; git add .; git commit -m 'automated "
                                        "by AutoGit program'; git push;";
-                if (std::system(cmd.c_str()) == 32768)
+                if (std::system(cmd.c_str()) != 0)
                 {
-                    std::string errmsg = std::string("notify-send Autogit '") + directory +
-                                         std::string("is not a git repo'");
+                    std::string errmsg =
+                        std::string("notify-send Autogit '") + directory +
+                        std::string("NOT ABLE TO UPLOAD, ABORTING REBOOT/SHUTDOWN'");
                     std::system(errmsg.c_str());
+
+                    should_shutdown = false;
                     std::cerr << directory << "is not a git repository\n";
                 }
             }
         }
         std::system("notify-send AutoGit Done ");
 
-        if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff")
+        if (!should_shutdown)
         {
-            std::thread shutdown_thread(std::system, "shutdown now");
-            shutdown_thread.join();
+            if (std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff")
+            {
+                std::thread shutdown_thread(std::system, "shutdown now");
+                shutdown_thread.join();
+            }
+            else
+            {
+                std::thread reboot_thread(std::system, "reboot");
+                reboot_thread.join();
+            }
+            /*std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff"
+                ? std::system("shutdown now")
+                : std::system("reboot");*/
         }
-        else
-        {
-            std::thread reboot_thread(std::system, "reboot");
-            reboot_thread.join();
-        }
-        /*std::string(args[1]) == "shutdown" || std::string(args[1]) == "poweroff"
-            ? std::system("shutdown now")
-            : std::system("reboot");*/
     }
     else if (std::string(args[1]) == "startup" && directories.is_open())
     {
