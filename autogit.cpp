@@ -61,7 +61,13 @@ int main(int argscount, char *args[])
                 std::string cd = "cd " + directory;
                 std::string cmd = cd + "; git add .; git commit -m 'automated "
                                        "by AutoGit program'; git push;";
-                std::system(cmd.c_str());
+                if (std::system(cmd.c_str()) == 32768)
+                {
+                    std::string errmsg = std::string("notify-send Autogit '") + directory +
+                                         std::string("is not a git repo'");
+                    std::system(errmsg.c_str());
+                    std::cerr << directory << "is not a git repository\n";
+                }
             }
         }
         std::system("notify-send AutoGit Done ");
