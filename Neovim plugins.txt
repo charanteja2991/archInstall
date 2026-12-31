@@ -1,4 +1,4 @@
-Maon: (i or I to install plugin)
+Mason: (i or I to install plugin)
     clang-format
     clangd
     codelldb

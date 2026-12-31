@@ -46,7 +46,7 @@ cp -r ~/archInstall/hypr ~/.config    # ivi copy chestai .config loki
 cp -r ~/archInstall/rofi ~/.config
 cp -r ~/archInstall/waybar ~/.config
 cp -r ~/archInstall/nvim ~/.config
-cp ~/archInstall/.clang-format ~
+cp ~/archInstall/.clang-format ~/
 
 ## login screen 1080p resolution kosam ##
 #sudo rm /usr/share/sddm/scripts/Xsetup
