@@ -1,3 +1,4 @@
 ~/archInstall
 ~/Projects/C++/task_manager
 ~/Projects/C++/STL_replication
+/home/charanteja/Projects/C++/Rice-Grading-from-a-Tray-Image
