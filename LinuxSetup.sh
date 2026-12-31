@@ -8,7 +8,7 @@
 # systemctl enable NetworkManager
 # systemctl start NetworkManager, this was when installing through pendrive.. but github doesnt need this.
 
-sudo pacman -Syu --noconfirm base-devel
+sudo pacman -Syu --noconfirm git base-devel
 
 # ── Install yay ───────────
 
@@ -17,11 +17,11 @@ cd /tmp/yay && makepkg -si --noconfirm
 
 # ── Installing apps ──────────────────
 
-sudo pacman -Rns vim # to install conflicting package gvim... (gvim supports ctrl shift v, p unlike vim)
+sudo pacman -Rns vim # to install conflicting package gvim... (gvim supports ctrl shift v, p; unlike vim)
 
-yay -S --noconfirm --needed ark clang cmake cmake-format curl darkly-bin dolphin fastfetch firefox fzf gcc gdb git gvim htop hyprcap hyprland hyprshot kate kaze-icon-theme-git kdeconnect kitty konsole libreoffice-fresh nautilus nerd-fonts ninja obsidian okular pavucontrol plymouth qtcreator ripgrep rofi sddm-kcm strawberry swaybg swaync ttf-font-awesome ttf-nerd-fonts-symbols unzip vlc waybar-git waybar-module-music-git wget zram-generator zsh zsh-autosuggestions zsh-syntax-highlighting
+yay -S --noconfirm --needed ark clang cmake cmake-format curl darkly-bin dolphin fastfetch firefox fzf gcc gdb gvim htop hyprcap hyprland hyprshot kate kaze-icon-theme-git kdeconnect kitty konsole libreoffice-fresh nautilus neovim nerd-fonts ninja obsidian okular pavucontrol plymouth ripgrep rofi sddm-kcm strawberry swaybg swaync ttf-jetbrains-mono-nerd ttf-font-awesome ttf-nerd-fonts-symbols unzip vlc waybar-git waybar-module-music-git wget zram-generator zsh zsh-autosuggestions zsh-syntax-highlighting
 ## --- removed packages ---
-# plasma-x11-session [removed :_( ]
+# plasma-x11-session [unsupported :_( ]
 # arandr
 # clang
 # helium-browser-bin
@@ -64,12 +64,13 @@ chmod +x ~/.config/rofi/launchers/type-7/launcher.sh
 chmod +x ~/.config/rofi/launchers/type-6/launcher.sh
 chmod +x ~/.config/rofi/launchers/type-6/menulauncher.sh
 
-cp ~/archInstall/DiskCleanup.sh ~/Documents
-chmod +x ~/Documents/DiskCleanup.sh
+chmod +x ~/archInstall/diskclean
+sudo cp ~/archInstall/diskclean /usr/bin
 
 cp '~/archInstall/Notification Deamon Problem (swaync).txt' ~/Desktop
 cp '~/archInstall/Post Installation.txt' ~/Desktop
 cp ~/archInstall/Wayland1080pfix.txt ~/Desktop
+cp '~/archInstall/Neovim plugins.txt' ~/Desktop
 
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 cp ~/archInstall/.zshrc ~/.zshrc
@@ -81,9 +82,9 @@ cp ~/archInstall/vim_notes.txt ~/Documents
 
 sudo g++ ~/archInstall/autogit.cpp -o /usr/bin/autogit
 
-cp ~/archInstall/directories.txt ~
+cp ~/archInstall/directories.txt ~/
 
-# ── customising vim to be C++ ide ──────────────────
+# ── customising vim/neovim to be C++ ide ──────────────────
 cd ~/.vim/pack/plugins/start
 
 git clone https://github.com/prabirshrestha/vim-lsp
@@ -92,6 +93,10 @@ git clone https://github.com/prabirshrestha/asyncomplete.vim
 git clone https://github.com/prabirshrestha/asyncomplete-lsp.vim
 git clone https://github.com/junegunn/fzf
 git clone https://github.com/junegunn/fzf.vim
+
+git clone https://github.com/LazyVim/starter ~/.config/nvim
+rm -rf ~/.config/nvim/.git
+
 
 cp ~/archInstall/.vimrc ~/.vimrc
 

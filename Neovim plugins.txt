@@ -1,0 +1,10 @@
+Maon: (i or I to install plugin)
+    clang-format
+    clangd
+    codelldb
+    cpplint
+    tree-sitter-cli
+
+LazyExtras: (x to install plugin)
+    dap.core
+    none-ls.nvim
