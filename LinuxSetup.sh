@@ -41,12 +41,14 @@ EOF
 
 # ── configuring arch linux dot files ──────────────────
 
+cd ~/archInstall
 bsdtar -xf ~/archInstall/Hyprland.zip # extract chestunnam
 cp -r ~/archInstall/hypr ~/.config    # ivi copy chestai .config loki
 cp -r ~/archInstall/rofi ~/.config
 cp -r ~/archInstall/waybar ~/.config
 cp -r ~/archInstall/nvim ~/.config
 cp ~/archInstall/.clang-format ~/
+cd ~/
 
 ## login screen 1080p resolution kosam ##
 #sudo rm /usr/share/sddm/scripts/Xsetup
@@ -67,10 +69,10 @@ chmod +x ~/.config/rofi/launchers/type-6/menulauncher.sh
 chmod +x ~/archInstall/diskclean
 sudo cp ~/archInstall/diskclean /usr/bin
 
-cp '~/archInstall/Notification Deamon Problem (swaync).txt' ~/Desktop
-cp '~/archInstall/Post Installation.txt' ~/Desktop
+cp ~/archInstall/Notification_Deamon_Problem_swaync.txt ~/Desktop
+cp ~/archInstall/Post_Installation.txt ~/Desktop
 cp ~/archInstall/Wayland1080pfix.txt ~/Desktop
-cp '~/archInstall/Neovim plugins.txt' ~/Desktop
+cp ~/archInstall/Neovim_plugins.txt ~/Desktop
 
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 cp ~/archInstall/.zshrc ~/.zshrc
@@ -95,7 +97,8 @@ git clone https://github.com/junegunn/fzf
 git clone https://github.com/junegunn/fzf.vim
 
 git clone https://github.com/LazyVim/starter ~/.config/nvim
-rm -rf ~/.config/nvim/.git
+rm -rf ~/.config/nvim/
+git clone https://github.com/charanteja2991/nvim.git ~/.config/nvim
 
 
 cp ~/archInstall/.vimrc ~/.vimrc
