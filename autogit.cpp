@@ -37,10 +37,10 @@ bool has_network_connection(const char *host = "8.8.8.8", const char *port = "53
 int main(int argscount, char *args[])
 {
     bool should_shutdown = true;
-    sleep(5);
 
     if (!has_network_connection())
     {
+        sleep(5);
         std::system("notify-send AutoGit 'No Network Connection, aborting, do this yourself' -t 0");
         return 0;
     }
