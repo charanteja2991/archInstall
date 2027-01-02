@@ -39,9 +39,15 @@ int main(int argscount, char *args[])
     if (!has_network_connection())
     {
         if (std::string(args[1]) == "startup")
-            sleep(5);
-
-        std::system("notify-send AutoGit 'No Network Connection, aborting, do this yourself' -t 0");
+        {
+            sleep(4);
+            std::system("notify-send AutoGit 'No Network Connection, not downloading' -t 0");
+        }
+        else
+        {
+            std::system(
+                "notify-send AutoGit 'No Network Connection, aborting, do this yourself' -t 0");
+        }
         return 0;
     }
 
@@ -77,6 +83,7 @@ int main(int argscount, char *args[])
             }
         }
         std::system("notify-send AutoGit Done ");
+        sleep(1);
 
         if (should_shutdown)
         {
