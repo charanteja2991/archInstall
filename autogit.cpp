@@ -37,10 +37,11 @@ bool has_network_connection(const char *host = "8.8.8.8", const char *port = "53
 int main(int argscount, char *args[])
 {
     bool should_shutdown = true;
+    sleep(5);
+
     if (!has_network_connection())
     {
-        std::system("notify-send AutoGit 'No Network Connection, aborting, do "
-                    "this yourself' -t 0");
+        std::system("notify-send AutoGit 'No Network Connection, aborting, do this yourself' -t 0");
         return 0;
     }
 
@@ -60,13 +61,13 @@ int main(int argscount, char *args[])
                 std::system(msg.c_str());
 
                 std::string cd = "cd " + directory;
-                std::string cmd = cd + "; git add .; git commit -m 'automated "
-                                       "by AutoGit program'; git push;";
+                std::string cmd =
+                    cd + "; git add .; git commit -m 'automated by AutoGit program'; git push;";
                 if (std::system(cmd.c_str()) != 0)
                 {
-                    std::string errmsg = std::string("notify-send Autogit '") + directory +
-                                         std::string(" -unable to upload, ABORTING "
-                                                     "REBOOT/SHUTDOWN' -t 0");
+                    std::string errmsg =
+                        std::string("notify-send Autogit '") + directory +
+                        std::string(" -unable to upload, ABORTING REBOOT/SHUTDOWN' -t 0");
                     std::system(errmsg.c_str());
 
                     should_shutdown = false;
